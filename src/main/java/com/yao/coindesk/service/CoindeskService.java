@@ -45,11 +45,14 @@ public class CoindeskService {
             coinVo.setDescription(bpiCoin.getDescription());
             coinVo.setRateFloat(bpiCoin.getRateFloat());
 
-            currencyRepository.findById(key).ifPresent(entity -> {
-                coinVo.setCurrencyCn(entity.getCurrencyCn());
-                coinVo.setCreateTime(entity.getCreateTime());
-                coinVo.setUpdateTime(entity.getUpdateTime());
-            });
+            currencyRepository.findAll()
+                    .stream()
+                    .filter(entity -> entity.getCode().equals(key)).findFirst()
+                    .ifPresent(entity -> {
+                        coinVo.setCurrencyCn(entity.getCurrencyCn());
+                        coinVo.setCreateTime(entity.getCreateTime());
+                        coinVo.setUpdateTime(entity.getUpdateTime());
+                    });
             currencies.put(key, coinVo);
         });
         vo.setBpi(currencies);
